@@ -9,7 +9,7 @@ export const generateAIAsset = async (
   aspectRatio: string = "16:9", 
   styleReferences: string[] = []
 ): Promise<string> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
   
   const parts: any[] = [];
 
@@ -59,7 +59,7 @@ export const editAIAsset = async (
   modificationPrompt: string,
   aspectRatio: string = "16:9"
 ): Promise<string> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
   
   const base64Data = originalImage.replace(/^data:image\/\w+;base64,/, "");
   
@@ -98,7 +98,7 @@ export const editAIAsset = async (
 export const upscaleAsset = async (
   imageSource: string
 ): Promise<string> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
   const base64Data = imageSource.replace(/^data:image\/\w+;base64,/, "");
 
   const response = await ai.models.generateContent({
@@ -130,7 +130,7 @@ export const upscaleAsset = async (
  * Sourcing real photos using Google Search Grounding.
  */
 export const findRealPhotos = async (keyword: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
     contents: `Find high-resolution, public domain or Wikimedia Commons images related to: ${keyword}. Provide a brief description of the history and relevance, and suggest where the user can find the original high-res archive file.`,
